@@ -1,29 +1,56 @@
+import java.util.Scanner;
 
 public class Cliente {
 	private String nombre, email;
 	private CarritoDeCompras carrito;
+	private Scanner teclado;
 	
 	public Cliente(String nombre, String email) {
 		// TODO Auto-generated constructor stub
 		this.nombre = nombre;
 		this.email = email;
 		this.carrito = new CarritoDeCompras();
+		this.teclado = new Scanner(System.in);
 	}
 
 	public void comprar() {
 		System.out.println("--- Inicio de Compra para: " + this.nombre + " ---");
-		
-		  // Creamos los productos
-        Producto p1 = new Producto("Laptop Gamer", 1200.50);
-        Producto p2 = new Producto("Teclado Mecánico", 85.99);
-        Producto p3 = new Producto("Mouse Inalámbrico", 30.00);
-        Producto p4 = new Producto("Monitor 4K", 450.00);
+		System.out.println("Instrucción: Ingresa el nombre y el precio de los productos (máximo 5).");
         
-        // Agregamos los productos al carrito del cliente
-        carrito.agregarProducto(p1);
-        carrito.agregarProducto(p2);
-        carrito.agregarProducto(p3);
-        carrito.agregarProducto(p4);
+        String respuesta = "S";
+        
+        while (respuesta.equalsIgnoreCase("S") && carrito.getContador() < 5) {
+            System.out.println("\n--- Ingreso de Producto " + (carrito.getContador() + 1) + " ---");
+
+            // Pedir Nombre
+            System.out.print("Nombre del Producto: ");
+            String nombre = teclado.nextLine();
+            
+            // Pedir Precio
+            double precio = 0.0;
+            boolean precioValido = false;
+            while (!precioValido) {
+                try {
+                    System.out.print("Precio (Ej: 15.99): ");
+                    precio = Double.parseDouble(teclado.nextLine());
+                    precioValido = true;
+                } catch (NumberFormatException e) {
+                    System.out.println("¡Error! Por favor, ingresa un número válido para el precio.");
+                }
+            }
+		
+         // Creamos y agregamos el producto
+            Producto nuevoProducto = new Producto(nombre, precio);
+            carrito.agregarProducto(nuevoProducto);
+            
+            // Preguntar si quiere agregar otro
+            if (carrito.getContador() < 5) {
+                System.out.print("\n¿Deseas agregar otro producto? (S/N): ");
+                respuesta = teclado.nextLine();
+            } else {
+                System.out.println("\n¡El carrito ha alcanzado su capacidad máxima (5 productos)!");
+            }
+        }
         
         // Calculamos el total
         double totalFinal = carrito.calcularTotal();
@@ -31,6 +58,8 @@ public class Cliente {
         System.out.println("------------------------------------------");
         System.out.printf("Costo Total de la Compra: $%.2f%n", totalFinal);
         System.out.println("------------------------------------------");
+        
+        teclado.close();
 	}
 
 }

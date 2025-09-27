@@ -9,6 +9,10 @@ public class CarritoDeCompras {
 		contador = 0;
 	}
 	
+	public int getContador() {
+		return contador;
+	}
+	
 	public void agregarProducto(Producto producto) {
 		if(contador < productoArray.length) {
 			productoArray[contador] = producto;
